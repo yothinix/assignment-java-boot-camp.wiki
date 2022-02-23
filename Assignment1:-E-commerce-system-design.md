@@ -6,8 +6,8 @@ Below is the documentation related to design of Product Search and checkout flow
 ## APIs
 
 * [Product List](https://github.com/yothinix/assignment-java-boot-camp/blob/main/documents/apis/product-list.md)
-* [Product Detail](#)
-* [Order Add](#)
+* [Product Detail](https://github.com/yothinix/assignment-java-boot-camp/blob/main/documents/apis/product-detail.md)
+* [Order Add](https://github.com/yothinix/assignment-java-boot-camp/blob/main/documents/apis/order-add.md)
 * [Order Detail](#)
 * [Order Update](#)
 * [Order Checkout](#)
