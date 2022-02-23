@@ -14,15 +14,78 @@ When the backend process complete it will redirect the user to the summary page 
 
 ## Overview flow
 
+
 ```mermaid
 sequenceDiagram
-    participant dotcom
-    participant iframe
-    participant viewscreen
-    dotcom->>iframe: loads html w/ iframe url
-    iframe->>viewscreen: request template
-    viewscreen->>iframe: html & javascript
-    iframe->>dotcom: iframe ready
-    dotcom->>iframe: set mermaid data on iframe
-    iframe->>iframe: render mermaid
+    participant user
+    participant frontend
+    participant backend
+    participant database
+    participant paymentGateway
+    user->>frontend: 1. User enter the website and search product by name
+    frontend->>backend: GET products/?name=<query>
+    backend->>database: select * from product where name like '%<query>%'
+    database->>backend: List<Product>
+    backend->>frontend: Return list of product contain the query name
+    frontend->>user: Display the list of product matched the query name
+    user->>frontend: 2. Choose a product
+    frontend->>backend: GET products/:id/
+    backend->>database: select * from product where id=<id>
+    database->>backend: List<Product>
+    backend->>database: select * from product_image where product_id=<id>
+    database->>backend: List<Product Image>
+    backend->>database: select * from product_variant where product_id=<id>
+    database->>backend: List<Product Variant>
+    backend->>database: select * from product_review where product_id=<id>
+    database->>backend: List<Product Review>
+    backend->>backend: compose response object
+    backend->>frontend: Return product detail of specific ID including related Product Image, Product Variant and Product Review
+    frontend->>user: 3. Display product detail page
+    user->>frontend: 4. Click Add product to basket
+    frontend->>backend: POST order/ {"user_id": int, "product_id": int}
+    backend->>database: insert Order with status pending
+    database->>backend: return Order
+    backend->>database: insert Order Item related to Order.id
+    database->>backend: return Order Item
+    backend->>database: select * from product where id=<id>
+    database->>backend: List<Product>
+    backend->>database: select * from product_image where product_id=<id>
+    database->>backend: List<Product Image>
+    backend->>database: select * from product_variant where product_id=<id>
+    database->>backend: List<Product Variant>
+    backend->>backend: compose response object
+    backend->>frontend: Return Order detail including the product detail of the order
+    frontend->>user: 5. Show data in basket
+    user->>frontend: 6. User click checkout
+    frontend->>backend: GET order/:id
+    backend->>database: select * from order where id=<id>
+    database->>backend: Order object
+    backend->>database: select * from order_item where order_id=Order.id
+    database->>backend: List<Order Item>
+    backend->>backend: compose response object
+    backend->>frontend: Return Order detail and the Order item
+    frontend->>user: Redirect to shipping detail screen
+    user->>frontend: 7. Entering shipping address
+    user->>frontend: Click proceed button
+    frontend->>backend: POST users/address/
+    backend->>database: insert User Address
+    database->>backend: return User Address
+    backend->>frontend: Return User address
+    frontend->>backend: PATCH order/:id {shipping_id: UserAddress.id}
+    frontend->>user: Redirect to payment screen
+    user->>frontend: 8. Entering Payment detail
+    user->>frontend: 9. Click Confirm to order button
+    frontend->>backend: POST payments/
+    backend->>database: insert Payment
+    database->>backend: return Payment
+    backend->>frontend: Response insert Payment success
+    frontend->>backend: POST checkout/ {order_id: Order.id payment_id: Payment.id}
+    backend->>database: update Order set payment_id=<id>
+    database->>backend: return Order
+    backend->>paymentGateway: POST /change {Payment, payee}
+    paymentGateway->>backend: Response charge success
+    backend->>database: update Order set status=Paid
+    database->>backend: return Order
+    backend->>frontend: Return Order with status Paid
+    frontend->>user: Redirect to order summary screen
 ```
