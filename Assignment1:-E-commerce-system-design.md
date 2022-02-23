@@ -2,7 +2,7 @@ Below is the documentation related to design of Product Search and checkout flow
 
 * [Flow Overview](https://github.com/yothinix/assignment-java-boot-camp/blob/main/documents/overview.md)
 
-* [Data models](#)
+* [Data models](https://github.com/yothinix/assignment-java-boot-camp/blob/main/documents/data-models.md)
 
 ## APIs
 
