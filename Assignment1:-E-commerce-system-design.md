@@ -1,6 +1,8 @@
 All screen mention in the API spec refer to [this document](https://github.com/up1/course_microservices-3-days/blob/master/slide/01-DESIGN-MICROSERVICE-WORKSHOP.pdf)
 
 # Product checkout flow
+All screen mention in the API spec refer to [this document](https://github.com/up1/course_microservices-3-days/blob/master/slide/01-DESIGN-MICROSERVICE-WORKSHOP.pdf)
+
 ## Description
 In this flow, The user will search for product by name. Then the customer will select the product to view detail such as Product image, the review average and the product price. After the user review they will click "ใส่ตระกร้า" and the system will navigate to display the detail of previous add product and the check out button name "ชำระสินค้า"
 
@@ -14,14 +16,13 @@ When the backend process complete it will redirect the user to the summary page 
 
 ```mermaid
 sequenceDiagram
-    participant Alice
-    participant Bob
-    Alice->>John: Hello John, how are you?
-    loop Healthcheck
-        John->>John: Fight against hypochondria
-    end
-    Note right of John: Rational thoughts <br/>prevail!
-    John-->>Alice: Great!
-    John->>Bob: How about you?
-    Bob-->>John: Jolly good!
+    participant dotcom
+    participant iframe
+    participant viewscreen
+    dotcom->>iframe: loads html w/ iframe url
+    iframe->>viewscreen: request template
+    viewscreen->>iframe: html & javascript
+    iframe->>dotcom: iframe ready
+    dotcom->>iframe: set mermaid data on iframe
+    iframe->>iframe: render mermaid
 ```
